@@ -2,6 +2,7 @@
 using System.Threading.Tasks;
 using FluentValidation.Results;
 using MediatR;
+using NSE.Cliente.API.Application.Events;
 using NSE.Cliente.API.Data.Repository;
 using NSE.Core.Mediator;
 using NSE.Cliente.API.Models;
@@ -32,6 +33,8 @@ namespace NSE.Cliente.API.Application.Commands
             
             // Persistir no banco!
             _clienteRepository.Adicionar(cliente);
+            
+            cliente.AdicionarEvento(new ClienteRegistradoEvent(message.Id, message.Nome, message.Email, message.Cpf));
             
             return await PersistirDados(_clienteRepository.UnitOfWOrk);
         }
