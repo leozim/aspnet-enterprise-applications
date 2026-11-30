@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System.Threading;
+using System.Threading.Tasks;
 using FluentValidation.Results;
 using NSE.Core.Data;
 
@@ -24,5 +25,4 @@ namespace NSE.Core.Mediator
 
             return ValidationResult;
         }
-    }
 }

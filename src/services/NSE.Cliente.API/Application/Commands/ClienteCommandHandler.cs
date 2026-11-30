@@ -33,9 +33,7 @@ namespace NSE.Cliente.API.Application.Commands
             // Persistir no banco!
             _clienteRepository.Adicionar(cliente);
             
-            if (!await _clienteRepository.UnitOfWOrk.Commit()) AdicionarErro("Houve um erro ao persistir os dados");
-            
-            return message.ValidationResult;
+            return await PersistirDados(_clienteRepository.UnitOfWOrk);
         }
     }
 }
