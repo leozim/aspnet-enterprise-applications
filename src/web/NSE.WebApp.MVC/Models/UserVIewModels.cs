@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using NSE.WebApp.MVC.Extensions;
 
 namespace NSE.WebApp.MVC.Models
 {
@@ -8,6 +10,11 @@ namespace NSE.WebApp.MVC.Models
         [Required(ErrorMessage = "O campo {0} é obrigatório")]
         [EmailAddress(ErrorMessage = "O campo {0} está em formato inválido")]
         public string Email { get; set; }
+    
+        [Required(ErrorMessage = "O campo{0} é obrigatorio" )]
+        [DisplayName("CPF")]
+        [Cpf]
+        public string Cpf { get; set; }
         
         [Required(ErrorMessage = "O campo {0} é obrigatório")]
         [StringLength(100, ErrorMessage = "O campo {0} deve ter tamanho entre {2} e {1} caracteres", MinimumLength = 6)]
