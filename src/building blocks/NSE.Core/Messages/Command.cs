@@ -1,9 +1,8 @@
 ﻿using System;
 using MediatR;
-using NSE.Core.Messages;
 using ValidationResult = FluentValidation.Results.ValidationResult;
 
-namespace NSE.Core.Mediator
+namespace NSE.Core.Messages
 {
     public abstract class Command : Message, IRequest<ValidationResult>
     {
