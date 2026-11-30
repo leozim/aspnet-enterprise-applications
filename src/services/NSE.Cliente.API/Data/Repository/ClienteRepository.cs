@@ -36,5 +36,7 @@ namespace NSE.Cliente.API.Data.Repository
         {
             _context?.Dispose();
         }
+
+        public IUnitOfWork UnitOfWOrk { get; }
     }
 }
