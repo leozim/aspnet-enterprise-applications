@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using NSE.Core.Controller;
 using NSE.Identidade.API.Extensions;
 using NSE.Identidade.API.Models;
 using NSE.WebApi.Core.Identidade;

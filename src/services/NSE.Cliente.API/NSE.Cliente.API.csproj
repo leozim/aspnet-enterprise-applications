@@ -7,7 +7,6 @@
 
     <ItemGroup>
       <Folder Include="Application\Query\" />
-      <Folder Include="Controllers\" />
     </ItemGroup>
 
     <ItemGroup>
