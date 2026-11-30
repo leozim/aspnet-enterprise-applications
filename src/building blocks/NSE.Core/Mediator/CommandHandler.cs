@@ -25,4 +25,5 @@ namespace NSE.Core.Mediator
 
             return ValidationResult;
         }
+    }
 }
