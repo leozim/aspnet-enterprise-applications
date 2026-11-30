@@ -36,4 +36,19 @@ namespace NSE.WebApp.MVC.Extensions
         }
         
     }
+
+    public class CPfValidationAttributeAdpterProvider : IValidationAttributeAdapterProvider
+    {
+        private readonly IValidationAttributeAdapterProvider _baseProvider = new ValidationAttributeAdapterProvider();
+
+        public IAttributeAdapter GetAttributeAdapter(ValidationAttribute attribute, IStringLocalizer stringLocalizer)
+        {
+            if (attribute is CpfAttribute CpfAttribute)
+            {
+                return new CpfAttributeAdpter(CpfAttribute, stringLocalizer);
+            }
+
+            return _baseProvider.GetAttributeAdapter(attribute, stringLocalizer);
+        }
+    }
 }
