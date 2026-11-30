@@ -20,7 +20,7 @@ namespace NSE.Cliente.API.Controllers
         [HttpGet("clientes")]
         public async Task<IActionResult> Index()
         {
-            var resultado = await _mediatorHandler.EnviarComand(new RegistrarClienteCommand(Guid.NewGuid(),"Leonardo", "leo@leo.com", "60760977364", DateTime.Now));
+            var resultado = await _mediatorHandler.EnviarComand(new RegistrarClienteCommand(Guid.NewGuid(),"Leonardo", "leo@example.com", "25263612060"));
             
             return CustomResponse(resultado);
         }
