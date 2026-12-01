@@ -1,6 +1,6 @@
 ﻿namespace NSE.Core.Messages.Integraton
 {
-    public class IntegratonEvent
+    public abstract class IntegrationEvent : Event
     {
         
     }
