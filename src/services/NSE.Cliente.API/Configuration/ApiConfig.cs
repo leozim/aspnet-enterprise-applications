@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿using EasyNetQ;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using NSE.Cliente.API.Data;
+using NSE.Cliente.API.Services;
 using NSE.WebApi.Core.Identidade;
 
 namespace NSE.Cliente.API.Configuration
@@ -27,6 +29,9 @@ namespace NSE.Cliente.API.Configuration
                             .AllowAnyMethod()
                             .AllowAnyHeader());
             });
+            
+            services.AddSingleton<IBus>(sp => 
+                RabbitHutch.CreateBus(configuration.GetConnectionString("MessageBus")));
         }
 
         public static void UseApiConfiguration(this IApplicationBuilder app, IWebHostEnvironment env)
