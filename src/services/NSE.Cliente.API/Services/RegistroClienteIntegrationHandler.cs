@@ -23,15 +23,12 @@ namespace NSE.Cliente.API.Services
 
             _bus.RespondAsync<UsuarioRegistradoIntegrationEvent, ResponseMessage>(async request =>
                 new ResponseMessage(await RegistrarCliente(request)));
-
-            return Task.CompletedTask;
         }
 
         private async Task<ValidationResult> RegistrarCliente(UsuarioRegistradoIntegrationEvent message)
         {
             var clienteCommand = new RegistrarClienteCommand(message.Id, message.Nome, message.Email, message.Cpf);
-            
-            
+
         }
     }
 }
