@@ -11,7 +11,7 @@ namespace NSE.MessageBus
         
         IAdvancedBus AdvancedBus { get; }
 
-        void Public<T>(T message) where T : IntegrationEvent;
+        void Publish<T>(T message) where T : IntegrationEvent;
 
         Task PublishAsync<T>(T message) where T : IntegrationEvent;
 

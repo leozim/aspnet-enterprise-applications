@@ -13,56 +13,77 @@ namespace NSE.MessageBus
         public MessageBus(string connectionString)
         {
             _connectionString = connectionString;
+            TryConnect();
         }
 
-        public bool IsConnected { get; }
+        public bool IsConnected => _bus?.IsConnected ?? false;
         
-        public IAdvancedBus AdvancedBus { get; }
-        public void Public<T>(T message) where T : IntegrationEvent
+        public IAdvancedBus AdvancedBus => _bus?.Advanced;
+        
+        public void Publish<T>(T message) where T : IntegrationEvent
         {
-            throw new NotImplementedException();
+            TryConnect();
+            _bus.Publish(message);
         }
 
         public async Task PublishAsync<T>(T message) where T : IntegrationEvent
         {
-            throw new NotImplementedException();
+            TryConnect();
+            await _bus.PublishAsync(message);
         }
 
         public void Subscribe<T>(string subscriptionId, Action<T> onMessage) where T : class
         {
-            throw new NotImplementedException();
+            TryConnect();
+            _bus.Subscribe(subscriptionId, onMessage);
         }
 
         public void SubscribeAsync<T>(string subscriptionId, Func<T, Task> onMessage) where T : class
         {
-            throw new NotImplementedException();
+            TryConnect();
+            _bus.SubscribeAsync(subscriptionId, onMessage);
         }
 
-        public TResponse Request<TRequest, TResponse>(TRequest request) where TRequest : IntegrationEvent where TResponse : ResponseMessage
+        public TResponse Request<TRequest, TResponse>(TRequest request) where TRequest : IntegrationEvent
+            where TResponse : ResponseMessage
         {
-            throw new NotImplementedException();
+            TryConnect();
+            return _bus.Request<TRequest, TResponse>(request);
         }
 
-        public async Task<TResponse> RequestAsync<TRequest, TResponse>(TRequest request) where TRequest : IntegrationEvent where TResponse : ResponseMessage
+        public async Task<TResponse> RequestAsync<TRequest, TResponse>(TRequest request)
+            where TRequest : IntegrationEvent where TResponse : ResponseMessage
         {
-            throw new NotImplementedException();
+            TryConnect();
+            return await _bus.RequestAsync<TRequest, TResponse>(request);
         }
 
-        public IDisposable Respond<TRequest, TResponse>(Func<TRequest, TResponse> responder) where TRequest : IntegrationEvent where TResponse : ResponseMessage
+        public IDisposable Respond<TRequest, TResponse>(Func<TRequest, TResponse> responder)
+            where TRequest : IntegrationEvent where TResponse : ResponseMessage
         {
-            throw new NotImplementedException();
+            TryConnect();
+            return _bus.Respond(responder);
         }
 
-        public IDisposable RespondAsync<TRequest, TResponse>(Func<TRequest, Task<TResponse>> responder) where TRequest : IntegrationEvent where TResponse : ResponseMessage
+        public IDisposable RespondAsync<TRequest, TResponse>(Func<TRequest, Task<TResponse>> responder)
+            where TRequest : IntegrationEvent where TResponse : ResponseMessage
         {
-            throw new NotImplementedException();
+            TryConnect();
+            return _bus.RespondAsync(responder);
         }
         
         public void Dispose()
         {
-            throw new NotImplementedException();
+            _bus.Dispose();
         }
-    }
+        
+        private void TryConnect()
+        {
+            if (IsConnected) return;
+            
+            _bus = RabbitHutch.CreateBus(_connectionString);
+        }
 
+    }
 
 }
