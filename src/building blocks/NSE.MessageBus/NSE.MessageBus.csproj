@@ -8,4 +8,8 @@
       <PackageReference Include="EasyNetQ" Version="3.3.5" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\NSE.Core\NSE.Core.csproj" />
+    </ItemGroup>
+
 </Project>
