@@ -93,8 +93,6 @@ namespace NSE.MessageBus
                 _bus = RabbitHutch.CreateBus(_connectionString); 
                 
             });
-            
-            _bus = RabbitHutch.CreateBus(_connectionString);
         }
 
     }
