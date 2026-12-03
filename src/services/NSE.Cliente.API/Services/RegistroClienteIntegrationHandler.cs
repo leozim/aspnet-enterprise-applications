@@ -23,12 +23,24 @@ namespace NSE.Cliente.API.Services
             _bus = bus;
         }
 
-        protected override Task ExecuteAsync(CancellationToken stoppingToken)
+        private void SetResponde()
         {
             _bus.RespondAsync<UsuarioRegistradoIntegrationEvent, ResponseMessage>(async request =>
                 await RegistrarCliente(request));
             
+            _bus.AdvancedBus.Connected += OnConnect;
+        }
+
+        protected override Task ExecuteAsync(CancellationToken stoppingToken)
+        {
+            SetResponde();
+            
             return Task.CompletedTask;
+        }
+        
+        private void OnConnect(object sender, EventArgs e)
+        {
+            SetResponde();
         }
 
         private async Task<ResponseMessage> RegistrarCliente(UsuarioRegistradoIntegrationEvent message)
