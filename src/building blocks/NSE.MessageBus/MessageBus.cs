@@ -10,6 +10,7 @@ namespace NSE.MessageBus
     public class MessageBus : IMessageBus
     {
         private IBus _bus;
+        private IAdvancedBus _advancedBus;
         private readonly string _connectionString;
 
         public MessageBus(string connectionString)
@@ -90,9 +91,19 @@ namespace NSE.MessageBus
 
             policy.Execute(() =>
             {
-                _bus = RabbitHutch.CreateBus(_connectionString); 
-                
+                _bus = RabbitHutch.CreateBus(_connectionString);
+                _advancedBus = _bus.Advanced;
+                _advancedBus.Disconnected += OnDisconnect;
             });
+        }
+        
+        private void OnDisconnect(object sender, EventArgs e)
+        {
+            var policy = Policy.Handle<EasyNetQException>()
+                .Or<BrokerUnreachableException>()
+                .RetryForever();
+            
+            policy.Execute(TryConnect);
         }
 
     }
