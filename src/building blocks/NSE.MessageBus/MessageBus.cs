@@ -2,6 +2,8 @@
 using System.Threading.Tasks;
 using EasyNetQ;
 using NSE.Core.Messages.Integraton;
+using Polly;
+using RabbitMQ.Client.Exceptions;
 
 namespace NSE.MessageBus
 {
@@ -80,6 +82,17 @@ namespace NSE.MessageBus
         private void TryConnect()
         {
             if (IsConnected) return;
+
+            var policy = Policy.Handle<EasyNetQException>()
+                .Or<BrokerUnreachableException>()
+                .WaitAndRetry(3, retryAttempt =>
+                    TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)));
+
+            policy.Execute(() =>
+            {
+                _bus = RabbitHutch.CreateBus(_connectionString); 
+                
+            });
             
             _bus = RabbitHutch.CreateBus(_connectionString);
         }
