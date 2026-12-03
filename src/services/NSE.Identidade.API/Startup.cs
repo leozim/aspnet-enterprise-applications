@@ -45,6 +45,8 @@ namespace NSE.Identidade.API
             services.AddApiConfiguration();
 
             services.AddSwaggerConfig();
+            
+            services.AddMessageBusConfiguration(Configuration);
 
         }
 

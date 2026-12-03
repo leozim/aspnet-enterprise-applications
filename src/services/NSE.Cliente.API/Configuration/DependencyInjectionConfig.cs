@@ -25,7 +25,7 @@ namespace NSE.Cliente.API.Configuration
             
             services.AddScoped<ClientesContext>();
 
-            services.AddHostedService<RegistroClienteIntegrationHandler>();
+            // services.AddHostedService<RegistroClienteIntegrationHandler>();
         }
     }
 }
