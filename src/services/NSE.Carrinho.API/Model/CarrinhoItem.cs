@@ -26,6 +26,21 @@ namespace NSE.Carrinho.API.Model
             return new ItemCarrinhoValidation().Validate(this).IsValid;
         }
 
+        internal void AssociarCarrinho(Guid carrinhoId)
+        {
+            CarrinhoId = carrinhoId;
+        }
+
+        internal decimal CalcularValor()
+        {
+            return Quantidade * Valor;
+        }
+        
+        internal void AdicionarUnidades(int unidade)
+        {
+            Quantidade += unidade;
+        }
+
         public class ItemCarrinhoValidation : AbstractValidator<CarrinhoItem>
         {
             public ItemCarrinhoValidation()

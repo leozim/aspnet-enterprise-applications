@@ -24,27 +24,46 @@ namespace NSE.Carrinho.API.Model
         
         public CarrinhoCliente() { }
 
+        public void CalcularValorCarrinho()
+        {
+            ValorTotal = Itens.Sum(i => i.CalcularValor());
+        }
+
+        internal bool CarrinhoItemExistente(CarrinhoItem item)
+        {
+            return Itens.Any(i => i.ProdutoId == item.ProdutoId);
+        }
+
+        internal CarrinhoItem ObterProdutoPorId(Guid produtoId)
+        {
+            return Itens.FirstOrDefault(p => p.ProdutoId == produtoId);
+        }
+        
+        internal void AdicionarItem(CarrinhoItem item)
+        {
+            if (!item.EhValido()) return;
+            
+            item.AssociarCarrinho(Id);
+
+            if (CarrinhoItemExistente(item))
+            {
+                var itemExistente = ObterProdutoPorId(item.ProdutoId);
+                itemExistente.AdicionarUnidades(item.Quantidade);
+
+                item = itemExistente;
+                Itens.Remove(itemExistente);
+            }
+            
+            Itens.Add(item);
+            CalcularValorCarrinho();
+        }
+        
         public void AtualizarUnidades(CarrinhoItem itemCarrinho, int itemQuantidade)
         {
             throw new NotImplementedException();
         }
 
         public void RemoverItem(CarrinhoItem itemCarrinho)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void AdicionarItem(CarrinhoItem item)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool CarrinhoItemExistente(CarrinhoItem item)
-        {
-            throw new NotImplementedException();
-        }
-
-        public CarrinhoItem ObterPorProdutoId(Guid itemProdutoId)
         {
             throw new NotImplementedException();
         }
@@ -57,6 +76,12 @@ namespace NSE.Carrinho.API.Model
 
             return ValidationResult.IsValid;
         }
+        
+        public CarrinhoItem ObterPorProdutoId(Guid itemProdutoId)
+        {
+            throw new NotImplementedException();
+        }
+        
         public class CarrinhoClienteValidation : AbstractValidator<CarrinhoCliente>
         {
             public CarrinhoClienteValidation()
