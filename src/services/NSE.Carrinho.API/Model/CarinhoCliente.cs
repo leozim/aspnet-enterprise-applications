@@ -79,7 +79,12 @@ namespace NSE.Carrinho.API.Model
 
         public void RemoverItem(CarrinhoItem itemCarrinho)
         {
-            throw new NotImplementedException();
+            var itemExistente = ObterProdutoPorId(itemCarrinho.ProdutoId);
+            
+            if (itemExistente == null) throw new Exception("Item não encontrado no carrinho");
+            Itens.Remove(itemExistente);
+            
+            CalcularValorCarrinho();
         }
 
         internal bool EhValido()
