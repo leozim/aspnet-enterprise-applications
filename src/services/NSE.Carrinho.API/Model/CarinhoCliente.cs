@@ -57,10 +57,24 @@ namespace NSE.Carrinho.API.Model
             Itens.Add(item);
             CalcularValorCarrinho();
         }
+
+        internal void AtualizarItem(CarrinhoItem item)
+        {
+            if (!item.EhValido()) return;
+            item.AssociarCarrinho(Id);
+            
+            var itemExistente = ObterProdutoPorId(item.ProdutoId);
+            
+            Itens.Remove(itemExistente);
+            Itens.Add(item);
+            
+            CalcularValorCarrinho();
+        }
         
         public void AtualizarUnidades(CarrinhoItem itemCarrinho, int itemQuantidade)
         {
-            throw new NotImplementedException();
+            itemCarrinho.AtualizarUnidades(itemQuantidade);
+            AtualizarItem(itemCarrinho);
         }
 
         public void RemoverItem(CarrinhoItem itemCarrinho)

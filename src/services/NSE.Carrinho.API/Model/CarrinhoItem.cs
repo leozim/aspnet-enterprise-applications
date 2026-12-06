@@ -41,6 +41,11 @@ namespace NSE.Carrinho.API.Model
             Quantidade += unidade;
         }
 
+        internal void AtualizarUnidades(int unidades)
+        {
+            Quantidade = unidades;
+        }
+
         public class ItemCarrinhoValidation : AbstractValidator<CarrinhoItem>
         {
             public ItemCarrinhoValidation()
