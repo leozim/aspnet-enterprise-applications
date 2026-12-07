@@ -41,8 +41,6 @@ namespace NSE.Carrinho.API.Model
         
         internal void AdicionarItem(CarrinhoItem item)
         {
-            if (!item.EhValido()) return;
-            
             item.AssociarCarrinho(Id);
 
             if (CarrinhoItemExistente(item))
@@ -60,7 +58,6 @@ namespace NSE.Carrinho.API.Model
 
         internal void AtualizarItem(CarrinhoItem item)
         {
-            if (!item.EhValido()) return;
             item.AssociarCarrinho(Id);
             
             var itemExistente = ObterProdutoPorId(item.ProdutoId);
@@ -86,6 +83,11 @@ namespace NSE.Carrinho.API.Model
             
             CalcularValorCarrinho();
         }
+        
+        public CarrinhoItem ObterPorProdutoId(Guid itemProdutoId)
+        {
+            throw new NotImplementedException();
+        }
 
         internal bool EhValido()
         {
@@ -94,11 +96,6 @@ namespace NSE.Carrinho.API.Model
             ValidationResult = new ValidationResult(erros);
 
             return ValidationResult.IsValid;
-        }
-        
-        public CarrinhoItem ObterPorProdutoId(Guid itemProdutoId)
-        {
-            throw new NotImplementedException();
         }
         
         public class CarrinhoClienteValidation : AbstractValidator<CarrinhoCliente>
