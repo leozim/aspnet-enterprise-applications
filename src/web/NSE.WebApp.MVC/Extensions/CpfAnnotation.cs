@@ -37,7 +37,7 @@ namespace NSE.WebApp.MVC.Extensions
         
     }
 
-    public class CPfValidationAttributeAdpterProvider : IValidationAttributeAdapterProvider
+    public class CpfValidationAttributeAdapterProvider : IValidationAttributeAdapterProvider
     {
         private readonly IValidationAttributeAdapterProvider _baseProvider = new ValidationAttributeAdapterProvider();
 

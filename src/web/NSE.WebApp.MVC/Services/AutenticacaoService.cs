@@ -27,7 +27,7 @@ namespace NSE.WebApp.MVC.Services
 
             var response = await _httpcliente.PostAsync($"/api/identidade/autenticar", loginContent);
             
-            if (!TratarErrorsResponse(response))
+            if (!TratarErrosResponse(response))
             {
                 return new UsuarioRespostaLogin
                 {
@@ -43,7 +43,7 @@ namespace NSE.WebApp.MVC.Services
             var registroContent = ObterConteudo(usuarioRegistro);
             var response = await _httpcliente.PostAsync($"/api/identidade/nova-conta", registroContent);
             
-            if (!TratarErrorsResponse(response))
+            if (!TratarErrosResponse(response))
             {
                 return new UsuarioRespostaLogin
                 {

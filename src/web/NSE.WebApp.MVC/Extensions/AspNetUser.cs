@@ -2,10 +2,11 @@
 using System.Collections.Generic;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
+using NSE.WebAPI.Core.Usuario;
 
 namespace NSE.WebApp.MVC.Extensions
 {
-    public class AspNetUser : IUser
+    public class AspNetUser : IUser, IAspNetUser
     {
         private readonly IHttpContextAccessor _accessor;
 

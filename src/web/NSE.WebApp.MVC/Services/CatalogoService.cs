@@ -24,7 +24,7 @@ namespace NSE.WebApp.MVC.Services
         {
             var response = await _httpClient.GetAsync("/catalogo/produtos/");
             
-            TratarErrorsResponse(response);
+            TratarErrosResponse(response);
 
             return await DeserializarObjetoResponse<IEnumerable<ProdutoViewModel>>(response);
         }
@@ -33,7 +33,7 @@ namespace NSE.WebApp.MVC.Services
         {
             var response = await _httpClient.GetAsync($"/catalogo/produtos/{id}");
             
-            TratarErrorsResponse(response);
+            TratarErrosResponse(response);
 
             return await DeserializarObjetoResponse<ProdutoViewModel>(response);
         }
