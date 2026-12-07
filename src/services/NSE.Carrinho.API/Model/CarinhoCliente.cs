@@ -86,7 +86,7 @@ namespace NSE.Carrinho.API.Model
         
         public CarrinhoItem ObterPorProdutoId(Guid itemProdutoId)
         {
-            throw new NotImplementedException();
+            return Itens.FirstOrDefault(i => i.ProdutoId == itemProdutoId);
         }
 
         internal bool EhValido()
