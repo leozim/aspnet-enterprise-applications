@@ -6,7 +6,7 @@ namespace NSE.Core.Utils
     {
         public static string GetMessageQueueConnection(this IConfiguration configuration, string name)
         {
-            return configuration?.GetSection("MessageQueueConnections")[name];
+            return configuration?.GetSection("MessageQueueConnection")[name];
         }
     }
 }
