@@ -33,7 +33,7 @@ namespace NSE.Identidade.API
             {
                 builder.AddUserSecrets<Startup>();
             }
-            
+
             Configuration = builder.Build();
         }
 

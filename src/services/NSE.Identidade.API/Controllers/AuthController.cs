@@ -25,11 +25,11 @@ namespace NSE.Identidade.API.Controllers
         private readonly SignInManager<IdentityUser> _signInManager;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly AppSettings _appSettings;
-        
+
         private readonly IMessageBus _bus;
 
-        public AuthController(SignInManager<IdentityUser> signInManager, 
-                              UserManager<IdentityUser> userManager, 
+        public AuthController(SignInManager<IdentityUser> signInManager,
+                              UserManager<IdentityUser> userManager,
                               IOptions<AppSettings> appSettings,
                               IMessageBus bus)
         {
@@ -38,7 +38,7 @@ namespace NSE.Identidade.API.Controllers
             _appSettings = appSettings.Value;
             _bus = bus;
         }
-        
+
         [HttpPost("nova-conta")]
         public async Task<ActionResult> Registrar(UsuarioRegistro usuarioRegistro)
         {
@@ -62,7 +62,7 @@ namespace NSE.Identidade.API.Controllers
                     await _userManager.DeleteAsync(user);
                     return CustomResponse(clienteResult.ValidationResult);
                 }
-                
+
                 return CustomResponse(await GerarJwt(usuarioRegistro.Email));
             }
 
@@ -161,7 +161,7 @@ namespace NSE.Identidade.API.Controllers
 
         private static long ToUnixEpochDate(DateTime date)
             => (long)Math.Round((date.ToUniversalTime() - new DateTimeOffset(1970, 1, 1, 0, 0, 0, TimeSpan.Zero)).TotalSeconds);
-        
+
         private async Task<ResponseMessage> RegistrarCliente(UsuarioRegistro usuarioRegistro)
         {
             var usuario = await _userManager.FindByEmailAsync(usuarioRegistro.Email);

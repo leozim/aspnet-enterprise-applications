@@ -7,11 +7,11 @@ namespace NSE.WebApp.MVC.Controllers
 {
     public class CatalogoController : MainController
     {
-        private readonly ICatalogoServiceRefit _catalogoServiceRefit;
+        private readonly ICatalogoService _catalogoService;
 
-        public CatalogoController(ICatalogoServiceRefit catalogoServiceRefit)
+        public CatalogoController(ICatalogoService catalogoService)
         {
-            _catalogoServiceRefit = catalogoServiceRefit;
+            _catalogoService = catalogoService;
         }
 
         [HttpGet]
@@ -19,8 +19,8 @@ namespace NSE.WebApp.MVC.Controllers
         [Route("vitrine")]
         public async Task<IActionResult> Index()
         {
-            var produtos = await _catalogoServiceRefit.ObterTodos();
-            
+            var produtos = await _catalogoService.ObterTodos();
+
             return View(produtos);
         }
 
@@ -28,7 +28,9 @@ namespace NSE.WebApp.MVC.Controllers
         [Route("produto-detalhe/{id}")]
         public async Task<IActionResult> ProdutoDetalhe(Guid id)
         {
-            return View(await _catalogoServiceRefit.ObterPorId(id));
+            var produto = await _catalogoService.ObterPorId(id);
+
+            return View(produto);
         }
     }
 }
