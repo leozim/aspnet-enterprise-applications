@@ -4,28 +4,28 @@
     "Projects": [
       {
         "Path": "src\\services\\NSE.Identidade.API\\NSE.Identidade.API.csproj",
-        "Action": "StartWithoutDebugging",
+        "Action": "Start",
         "DebugTarget": "IIS - Development"
       },
       {
         "Path": "src\\services\\NSE.Cliente.API\\NSE.Cliente.API.csproj",
-        "Action": "StartWithoutDebugging",
+        "Action": "Start",
         "DebugTarget": "IIS - Dev"
       },
       {
         "Path": "src\\services\\NSE.Catalogo.API\\NSE.Catalogo.API.csproj",
-        "Action": "StartWithoutDebugging",
+        "Action": "Start",
         "DebugTarget": "IIS - Dev"
       },
       {
         "Path": "src\\services\\NSE.Carrinho.API\\NSE.Carrinho.API.csproj",
-        "Action": "StartWithoutDebugging",
+        "Action": "Start",
         "DebugTarget": "IIS - Dev"
       },
       {
         "Path": "src\\web\\NSE.WebApp.MVC\\NSE.WebApp.MVC.csproj",
-        "Action": "StartWithoutDebugging",
-        "DebugTarget": "IIS Express"
+        "Action": "Start",
+        "DebugTarget": "SelfHosting"
       }
     ]
   }

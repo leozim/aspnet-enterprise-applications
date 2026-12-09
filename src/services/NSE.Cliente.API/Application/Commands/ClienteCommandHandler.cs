@@ -9,7 +9,8 @@ using NSE.Cliente.API.Models;
 
 namespace NSE.Cliente.API.Application.Commands
 {
-    public class ClienteCommandHandler : CommandHandler, IRequestHandler<RegistrarClienteCommand, ValidationResult>
+    public class ClienteCommandHandler : CommandHandler, 
+        IRequestHandler<RegistrarClienteCommand, ValidationResult>
     {
         private readonly IClienteRepository _clienteRepository;
         public ClienteCommandHandler(IClienteRepository clienteRepository)
@@ -25,9 +26,9 @@ namespace NSE.Cliente.API.Application.Commands
             var clienteExistente = await _clienteRepository.ObterPorCpf(cliente.Cpf.Numero);
             
             // Validações de negocio!
-            if (cliente != null) // Ja existe cliente com o CPF informado
+            if (clienteExistente != null) // Ja existe cliente com o CPF informado
             {
-                AdicionarErro("Este CPF já estpa em uso.");
+                AdicionarErro("Este CPF já está em uso.");
                 return ValidationResult;
             }
             
