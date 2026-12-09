@@ -6,18 +6,16 @@ namespace NSE.Core.DomainObjects
     {
         public const int CpfMaxLength = 11;
         public string Numero { get; private set; }
-        
-        // Constructor do EntityFramework
+
+        //Construtor do EntityFramework
         protected Cpf() { }
 
         public Cpf(string numero)
         {
-            // thorw ex
             if (!Validar(numero)) throw new DomainException("CPF inválido");
-            
             Numero = numero;
         }
-        
+
         public static bool Validar(string cpf)
         {
             cpf = cpf.ApenasNumeros(cpf);
