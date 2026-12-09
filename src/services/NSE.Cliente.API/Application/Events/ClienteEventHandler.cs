@@ -7,9 +7,10 @@ namespace NSE.Cliente.API.Application.Events
 {
     public class ClienteEventHandler : INotificationHandler<ClienteRegistradoEvent>
     {
-        public async Task Handle(ClienteRegistradoEvent notification, CancellationToken cancellationToken)
+        public Task Handle(ClienteRegistradoEvent notification, CancellationToken cancellationToken)
         {
-            throw new System.NotImplementedException();
+            // Enviar evento de confirmação
+            return Task.CompletedTask;
         }
     }
 }

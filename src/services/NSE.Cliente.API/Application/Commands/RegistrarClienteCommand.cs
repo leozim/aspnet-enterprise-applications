@@ -13,7 +13,7 @@ namespace NSE.Cliente.API.Application.Commands
 
         public RegistrarClienteCommand(Guid id, string nome, string email, string cpf)
         {
-            AggregateId = Id;
+            AggregateId = id;
             Id = id;
             Nome = nome;
             Email = email;
@@ -25,37 +25,37 @@ namespace NSE.Cliente.API.Application.Commands
             ValidationResult = new RegistrarClienteValidation().Validate(this);
             return ValidationResult.IsValid;
         }
-    }
 
-    public class RegistrarClienteValidation : AbstractValidator<RegistrarClienteCommand>
-    {
-        public RegistrarClienteValidation()
+        public class RegistrarClienteValidation : AbstractValidator<RegistrarClienteCommand>
         {
-            RuleFor(c => c.Id)
-                .NotEqual(Guid.Empty)
-                .WithMessage("Id do cliente inválido");
-            
-            RuleFor(c => c.Nome)
-                .NotEmpty()
-                .WithMessage("O nome do cliente não foi informado");
-            
-            RuleFor(c => c.Cpf)
-                .Must(TerCpfValido)
-                .WithMessage("O CPF informado não é válido");
-            
-            RuleFor(c => c.Email)
-                .Must(TerEmailValido)
-                .WithMessage("O E-mail informado não é válido");
-        }
+            public RegistrarClienteValidation()
+            {
+                RuleFor(c => c.Id)
+                    .NotEqual(Guid.Empty)
+                    .WithMessage("Id do cliente inválido");
 
-        protected static bool TerCpfValido(string cpf)
-        {
-            return Core.DomainObjects.Cpf.Validar(cpf);
-        }
+                RuleFor(c => c.Nome)
+                    .NotEmpty()
+                    .WithMessage("O nome do cliente não foi informado");
 
-        protected static bool TerEmailValido(string email)
-        {
-            return Core.DomainObjects.Email.Validar(email);
+                RuleFor(c => c.Cpf)
+                    .Must(TerCpfValido)
+                    .WithMessage("O CPF informado não é válido.");
+
+                RuleFor(c => c.Email)
+                    .Must(TerEmailValido)
+                    .WithMessage("O e-mail informado não é válido.");
+            }
+
+            protected static bool TerCpfValido(string cpf)
+            {
+                return Core.DomainObjects.Cpf.Validar(cpf);
+            }
+
+            protected static bool TerEmailValido(string email)
+            {
+                return Core.DomainObjects.Email.Validar(email);
+            }
         }
     }
 }

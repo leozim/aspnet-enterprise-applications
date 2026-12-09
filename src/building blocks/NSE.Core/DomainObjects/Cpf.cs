@@ -15,7 +15,7 @@ namespace NSE.Core.DomainObjects
             // thorw ex
             if (!Validar(numero)) throw new DomainException("CPF inválido");
             
-            Numero = Numero;
+            Numero = numero;
         }
         
         public static bool Validar(string cpf)
