@@ -43,6 +43,6 @@ namespace NSE.Catalogo.API.Data.Repository
             _context?.Dispose();
         }
 
-        public IUnitOfWork UnitOfWOrk { get; }
+        public IUnitOfWork UnitOfWork { get; }
     }
 }

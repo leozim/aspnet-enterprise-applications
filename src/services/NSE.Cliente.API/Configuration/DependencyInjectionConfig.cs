@@ -18,14 +18,10 @@ namespace NSE.Cliente.API.Configuration
             services.AddScoped<IMediatorHandler, MediatorHandler>();
             services.AddScoped<IRequestHandler<RegistrarClienteCommand, ValidationResult>, ClienteCommandHandler>();
 
-            services.AddScoped<IClienteRepository, ClienteRepository>();
-            
-            // mediatr
             services.AddScoped<INotificationHandler<ClienteRegistradoEvent>, ClienteEventHandler>();
-            
-            services.AddScoped<ClientesContext>();
 
-            // services.AddHostedService<RegistroClienteIntegrationHandler>();
+            services.AddScoped<IClienteRepository, ClienteRepository>();
+            services.AddScoped<ClientesContext>();
         }
     }
 }
