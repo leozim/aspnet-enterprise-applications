@@ -32,7 +32,7 @@ namespace NSE.WebApp.MVC.Services.Handlers
             {
                 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
             }
-            
+
             return base.SendAsync(request, cancellationToken);
         }
     }

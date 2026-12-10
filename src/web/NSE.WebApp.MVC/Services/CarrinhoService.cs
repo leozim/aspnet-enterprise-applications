@@ -7,7 +7,7 @@ using NSE.WebApp.MVC.Models;
 
 namespace NSE.WebApp.MVC.Services
 {
-    public class CarrinhoService : Services, ICarrinhoService
+    public class CarrinhoService : Service, ICarrinhoService
     {
         private readonly HttpClient _httpClient;
 

@@ -8,7 +8,7 @@ using NSE.WebApp.MVC.Models;
 
 namespace NSE.WebApp.MVC.Services
 {
-    public class CatalogoService : Services, ICatalogoService
+    public class CatalogoService : Service, ICatalogoService
     {
         private readonly HttpClient _httpClient;
 

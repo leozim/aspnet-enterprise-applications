@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text.Json.Serialization;
 using FluentValidation;
 
 namespace NSE.Carrinho.API.Model
@@ -8,8 +9,8 @@ namespace NSE.Carrinho.API.Model
         public CarrinhoItem()
         {
             Id = Guid.NewGuid();
-        } 
-        
+        }
+
         public Guid Id { get; set; }
         public Guid ProdutoId { get; set; }
         public string Nome { get; set; }
@@ -19,12 +20,8 @@ namespace NSE.Carrinho.API.Model
 
         public Guid CarrinhoId { get; set; }
 
+        [JsonIgnore]
         public CarrinhoCliente CarrinhoCliente { get; set; }
-        
-        internal bool EhValido()
-        {
-            return new ItemCarrinhoValidation().Validate(this).IsValid;
-        }
 
         internal void AssociarCarrinho(Guid carrinhoId)
         {
@@ -35,15 +32,20 @@ namespace NSE.Carrinho.API.Model
         {
             return Quantidade * Valor;
         }
-        
-        internal void AdicionarUnidades(int unidade)
+
+        internal void AdicionarUnidades(int unidades)
         {
-            Quantidade += unidade;
+            Quantidade += unidades;
         }
 
         internal void AtualizarUnidades(int unidades)
         {
             Quantidade = unidades;
+        }
+
+        internal bool EhValido()
+        {
+            return new ItemCarrinhoValidation().Validate(this).IsValid;
         }
 
         public class ItemCarrinhoValidation : AbstractValidator<CarrinhoItem>

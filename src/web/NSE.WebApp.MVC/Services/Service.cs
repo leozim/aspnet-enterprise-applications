@@ -8,7 +8,7 @@ using NSE.WebApp.MVC.Models;
 
 namespace NSE.WebApp.MVC.Services
 {
-    public abstract class Services
+    public abstract class Service
     {
         protected StringContent ObterConteudo(object dado)
         {
@@ -27,7 +27,7 @@ namespace NSE.WebApp.MVC.Services
 
             return JsonSerializer.Deserialize<T>(await responseMessage.Content.ReadAsStringAsync(), options);
         }
-        
+
         protected bool TratarErrosResponse(HttpResponseMessage response)
         {
             switch ((int)response.StatusCode)
@@ -37,6 +37,7 @@ namespace NSE.WebApp.MVC.Services
                 case 404:
                 case 500:
                     throw new CustomHttpRequestException(response.StatusCode);
+
                 case 400:
                     return false;
             }

@@ -9,7 +9,7 @@ namespace NSE.Carrinho.API.Model
     public class CarrinhoCliente
     {
         internal const int MAX_QUANTIDADE_ITEM = 5;
-        
+
         public Guid Id { get; set; }
         public Guid ClienteId { get; set; }
         public decimal ValorTotal { get; set; }
@@ -21,37 +21,37 @@ namespace NSE.Carrinho.API.Model
             Id = Guid.NewGuid();
             ClienteId = clienteId;
         }
-        
+
         public CarrinhoCliente() { }
 
-        public void CalcularValorCarrinho()
+        internal void CalcularValorCarrinho()
         {
-            ValorTotal = Itens.Sum(i => i.CalcularValor());
+            ValorTotal = Itens.Sum(p => p.CalcularValor());
         }
 
         internal bool CarrinhoItemExistente(CarrinhoItem item)
         {
-            return Itens.Any(i => i.ProdutoId == item.ProdutoId);
+            return Itens.Any(p => p.ProdutoId == item.ProdutoId);
         }
 
-        internal CarrinhoItem ObterProdutoPorId(Guid produtoId)
+        internal CarrinhoItem ObterPorProdutoId(Guid produtoId)
         {
             return Itens.FirstOrDefault(p => p.ProdutoId == produtoId);
         }
-        
+
         internal void AdicionarItem(CarrinhoItem item)
         {
             item.AssociarCarrinho(Id);
 
             if (CarrinhoItemExistente(item))
             {
-                var itemExistente = ObterProdutoPorId(item.ProdutoId);
+                var itemExistente = ObterPorProdutoId(item.ProdutoId);
                 itemExistente.AdicionarUnidades(item.Quantidade);
 
                 item = itemExistente;
                 Itens.Remove(itemExistente);
             }
-            
+
             Itens.Add(item);
             CalcularValorCarrinho();
         }
@@ -59,34 +59,25 @@ namespace NSE.Carrinho.API.Model
         internal void AtualizarItem(CarrinhoItem item)
         {
             item.AssociarCarrinho(Id);
-            
-            var itemExistente = ObterProdutoPorId(item.ProdutoId);
-            
+
+            var itemExistente = ObterPorProdutoId(item.ProdutoId);
+
             Itens.Remove(itemExistente);
             Itens.Add(item);
-            
+
             CalcularValorCarrinho();
-        }
-        
-        public void AtualizarUnidades(CarrinhoItem itemCarrinho, int itemQuantidade)
-        {
-            itemCarrinho.AtualizarUnidades(itemQuantidade);
-            AtualizarItem(itemCarrinho);
         }
 
-        public void RemoverItem(CarrinhoItem itemCarrinho)
+        internal void AtualizarUnidades(CarrinhoItem item, int unidades)
         {
-            var itemExistente = ObterProdutoPorId(itemCarrinho.ProdutoId);
-            
-            if (itemExistente == null) throw new Exception("Item não encontrado no carrinho");
-            Itens.Remove(itemExistente);
-            
-            CalcularValorCarrinho();
+            item.AtualizarUnidades(unidades);
+            AtualizarItem(item);
         }
-        
-        public CarrinhoItem ObterPorProdutoId(Guid itemProdutoId)
+
+        internal void RemoverItem(CarrinhoItem item)
         {
-            return Itens.FirstOrDefault(i => i.ProdutoId == itemProdutoId);
+            Itens.Remove(ObterPorProdutoId(item.ProdutoId));
+            CalcularValorCarrinho();
         }
 
         internal bool EhValido()
@@ -97,7 +88,7 @@ namespace NSE.Carrinho.API.Model
 
             return ValidationResult.IsValid;
         }
-        
+
         public class CarrinhoClienteValidation : AbstractValidator<CarrinhoCliente>
         {
             public CarrinhoClienteValidation()

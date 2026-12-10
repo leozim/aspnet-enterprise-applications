@@ -1,5 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
 using System.Linq;
+using FluentValidation.Results;
 using Microsoft.EntityFrameworkCore;
 using NSE.Carrinho.API.Model;
 
